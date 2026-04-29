@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Chemie-Test – Klasse 10</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --ink:#12151a;--ink2:#3d4452;--ink3:#7a8499;
+  --paper:#eef0f5;--card:#ffffff;--card2:#f4f5f8;
+  --green:#1a7a4a;--green-l:#e4f4ec;
+  --red:#b5202a;--red-l:#fae8e9;
+  --blue:#1745a0;--blue-l:#e5ecfa;
+  --gold:#8a6000;--gold-l:#fdf5e0;
+  --border:rgba(0,0,0,.07);
+  --sh:0 2px 14px rgba(0,0,0,.06),0 1px 4px rgba(0,0,0,.04);
+  --r:14px;--r2:10px;
+}
+html,body{min-height:100%;background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;color:var(--ink);overflow-x:hidden;}
+
+/* ── DECKBLATT ── */
+#cover{position:fixed;inset:0;background:#12151a;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:32px;text-align:center;}
+#cover.hide{display:none;}
+.cv-school{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#5a6278;margin-bottom:28px;}
+.cv-title{font-size:28px;font-weight:700;color:#fff;letter-spacing:-.5px;line-height:1.3;margin-bottom:8px;}
+.cv-sub{font-size:14px;color:#7a8499;margin-bottom:36px;line-height:1.6;}
+.cv-meta{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;margin-bottom:36px;}
+.cv-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2f3d;padding-bottom:10px;}
+.cv-label{font-size:11px;color:#5a6278;letter-spacing:1px;text-transform:uppercase;}
+.cv-val{font-size:14px;color:#c8d0e0;}
+.cv-rules{font-size:12px;color:#404758;line-height:1.8;margin-bottom:32px;max-width:320px;text-align:left;}
+.cv-btn{padding:14px 40px;background:#1745a0;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;}
+.cv-btn:hover{background:#1a50c0;}
+
+/* ── APP ── */
+#app{display:flex;flex-direction:column;min-height:100vh;max-width:660px;margin:0 auto;opacity:0;transition:opacity .4s;}
+
+/* ── KOPFZEILE ── */
+.topbar{background:var(--card);border-bottom:1px solid var(--border);padding:11px 16px;display:flex;align-items:center;gap:11px;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.ti{width:36px;height:36px;background:#12151a;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.tn{font-size:14px;font-weight:800;letter-spacing:-.3px;color:var(--ink);}
+.tc{font-size:10px;color:var(--ink3);margin-top:1px;}
+.tr{margin-left:auto;display:flex;align-items:center;gap:8px;}
+.tp{font-size:13px;font-weight:700;color:var(--blue);}
+.rsvg{transform:rotate(-90deg);}
+.rbg{fill:none;stroke:#e8eaf0;stroke-width:3;}
+.rfg{fill:none;stroke:#1745a0;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
+
+/* ── TABS ── */
+.tw{padding:10px 16px 0;overflow-x:auto;scrollbar-width:none;}
+.tw::-webkit-scrollbar{display:none;}
+.tabs{display:flex;gap:5px;width:max-content;}
+.tab{padding:6px 13px;border-radius:30px;border:1.5px solid #dde0e8;font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;background:var(--card);color:var(--ink3);white-space:nowrap;}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.tab:hover:not(.active){border-color:#aaa;color:var(--ink2);}
+
+/* ── STATS ── */
+.srow{display:flex;gap:8px;padding:10px 16px 0;}
+.sc{flex:1;background:var(--card);border-radius:10px;padding:9px 10px;text-align:center;border:1px solid var(--border);}
+.sn{font-size:19px;font-weight:700;line-height:1;}
+.sl2{font-size:9px;font-weight:700;margin-top:2px;text-transform:uppercase;letter-spacing:.6px;}
+.sok .sn,.sok .sl2{color:var(--green);}
+.sno .sn,.sno .sl2{color:var(--red);}
+.stt .sn{color:var(--ink2);}.stt .sl2{color:var(--ink3);}
+
+/* ── MAIN ── */
+main{padding:10px 16px 60px;}
+.stitle{font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;margin-top:2px;}
+
+/* ── CARD ── */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:12px;border:1px solid var(--border);overflow:hidden;}
+.ch{padding:14px 16px 0;}
+.cb{padding:0 16px 16px;}
+.qmeta{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.qnum{font-size:10px;font-weight:700;color:var(--ink3);letter-spacing:.5px;}
+.qbadge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+.bs{background:var(--blue-l);color:var(--blue);}
+.bm{background:var(--gold-l);color:var(--gold);}
+.bd{background:var(--green-l);color:var(--green);}
+.bl{background:#f0e8fa;color:#6020a0;}
+.dbadge{font-size:9px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:auto;}
+.dok{background:var(--green-l);color:var(--green);}
+.dno{background:var(--red-l);color:var(--red);}
+.qtext{font-size:15px;font-weight:500;line-height:1.6;color:var(--ink);margin-bottom:12px;}
+.qhint{font-size:10px;color:var(--ink3);margin-bottom:10px;font-style:italic;}
+
+/* ── OPTIONS ── */
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:var(--r2);border:1.5px solid #dde0e8;background:var(--card2);cursor:pointer;font-size:14px;text-align:left;transition:all .15s;color:var(--ink2);width:100%;line-height:1.5;}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--blue-l);}
+.opt.sel{border-color:var(--blue);background:var(--blue-l);color:var(--blue);}
+.opt.ok{border-color:var(--green);background:var(--green-l);color:var(--green);}
+.opt.no{border-color:var(--red);background:var(--red-l);color:var(--red);}
+.opt:disabled{cursor:default;}
+.oc{width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.opt.ok .oc{background:var(--green);border-color:var(--green);color:#fff;}
+.opt.no .oc{background:var(--red);border-color:var(--red);color:#fff;}
+.opt.sel .oc{background:var(--blue);border-color:var(--blue);color:#fff;}
+
+/* ── BUTTONS ── */
+.btnck{margin-top:12px;padding:12px;border-radius:var(--r2);border:none;background:var(--ink);color:#fff;font-size:14px;font-weight:700;cursor:pointer;width:100%;transition:all .18s;}
+.btnck:hover:not(:disabled){background:#1a1f2e;}
+.btnck:disabled{background:#c8cdd8;cursor:default;}
+.btnnx{margin-top:7px;padding:11px;border-radius:var(--r2);border:1.5px solid #d8dbe6;background:transparent;color:var(--ink2);font-size:13px;font-weight:700;cursor:pointer;width:100%;transition:all .18s;display:none;}
+.btnnx:hover{background:var(--card2);}
+
+/* ── EXPLANATION ── */
+.exp{display:none;margin-top:12px;border-radius:var(--r2);overflow:hidden;}
+.exph{padding:9px 13px;font-size:12px;font-weight:700;}
+.exp.ok .exph{background:var(--green);color:#fff;}
+.exp.no .exph{background:var(--red);color:#fff;}
+.expb{padding:11px 13px;font-size:13px;line-height:1.7;color:var(--ink2);}
+.exp.ok .expb{background:var(--green-l);}
+.exp.no .expb{background:var(--red-l);}
+.exp.show{display:block;animation:si .22s ease;}
+@keyframes si{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ── DRAG & DROP ── */
+.dplbl{font-size:10px;font-weight:700;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;}
+.dpool{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border-radius:var(--r2);border:1.5px dashed #ccc;background:var(--card2);margin-bottom:11px;transition:all .18s;}
+.dpool.ov{border-color:var(--blue);background:var(--blue-l);border-style:solid;}
+.dchip{padding:7px 12px;border-radius:30px;background:var(--card);border:1.5px solid #d8dbe6;font-size:13px;font-weight:600;cursor:grab;user-select:none;touch-action:none;transition:all .15s;line-height:1.3;}
+.dchip:hover{border-color:#999;}
+.dchip.dragging{opacity:.35;}
+.drows{display:flex;flex-direction:column;gap:8px;}
+.drow{display:flex;align-items:flex-start;gap:8px;}
+.drlbl{font-size:13px;font-weight:700;color:var(--ink);min-width:130px;padding-top:9px;flex-shrink:0;line-height:1.4;}
+.dtgt{flex:1;min-height:40px;padding:6px;border-radius:var(--r2);border:1.5px dashed #ccc;background:var(--card2);display:flex;flex-wrap:wrap;gap:5px;transition:all .18s;}
+.dtgt.ov{border-color:var(--blue);background:var(--blue-l);border-style:solid;}
+.dtgt.tok{border-color:var(--green);background:var(--green-l);border-style:solid;}
+.dtgt.tno{border-color:var(--red);background:var(--red-l);border-style:solid;}
+
+/* ── LÜCKENTEXT ── */
+.gap-wrap{font-size:15px;line-height:2.4;color:var(--ink);}
+.gap{display:inline-block;border-bottom:2px solid var(--blue);min-width:90px;padding:0 4px;font-size:13px;font-weight:600;color:var(--blue);text-align:center;cursor:pointer;transition:all .15s;border-radius:3px 3px 0 0;vertical-align:baseline;}
+.gap:hover:not(.locked){background:var(--blue-l);}
+.gap.filled{color:var(--ink);border-bottom-color:var(--ink);}
+.gap.locked{cursor:default;}
+.gap.gok{color:var(--green);border-bottom-color:var(--green);background:var(--green-l);}
+.gap.gno{color:var(--red);border-bottom-color:var(--red);background:var(--red-l);}
+.gap-pool{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:10px;background:var(--card2);border-radius:var(--r2);border:1px solid var(--border);}
+.gap-chip{padding:6px 12px;border-radius:30px;background:var(--card);border:1.5px solid #d8dbe6;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;}
+.gap-chip:hover:not(.used){border-color:var(--blue);background:var(--blue-l);color:var(--blue);}
+.gap-chip.used{opacity:.35;cursor:default;}
+.gap-chip.selected{border-color:var(--blue);background:var(--blue);color:#fff;}
+
+/* ── FREIER LÜCKENTEXT ── */
+.free-note{font-size:11px;color:var(--ink3);margin-bottom:12px;font-style:italic;line-height:1.7;padding:8px 10px;background:var(--gold-l);border-radius:8px;border-left:3px solid var(--gold);}
+.free-gap-wrap{font-size:15px;line-height:2.8;color:var(--ink);}
+.free-input{display:inline-block;border:none;border-bottom:2px solid var(--blue);background:transparent;font-size:13px;font-weight:600;color:var(--ink);width:110px;text-align:center;outline:none;padding:2px 4px;vertical-align:baseline;font-family:inherit;}
+.free-input:focus{background:var(--blue-l);}
+.free-input.locked{cursor:default;background:transparent;}
+
+/* ── ABSCHLUSS-SCREEN ── */
+.finalW{text-align:center;padding:28px 16px 20px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);margin:12px 0;border:1px solid var(--border);}
+.finalEmoji{font-size:52px;margin-bottom:14px;animation:pop .4s ease;}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}to{transform:scale(1)}}
+.finalTitle{font-size:22px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px;}
+.finalSub{font-size:13px;color:var(--ink3);line-height:1.65;margin-bottom:20px;}
+.finalPct{font-size:64px;font-weight:900;letter-spacing:-2px;margin:12px 0 4px;}
+.finalPctLabel{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:20px;}
+.finalGrid{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.fg{background:var(--card2);border-radius:12px;padding:12px 20px;text-align:center;border:1px solid var(--border);}
+.fgn{font-size:24px;font-weight:700;}
+.fgl{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.finalNote{font-size:12px;color:var(--ink3);line-height:1.7;padding:10px 14px;background:var(--card2);border-radius:8px;}
+
+/* ── DONE (Thema) ── */
+.doneW{text-align:center;padding:24px 16px 16px;}
+.doneI{font-size:40px;margin-bottom:12px;animation:pop .4s ease;}
+.doneH{font-size:18px;font-weight:800;}
+.doneSub{font-size:12px;color:var(--ink3);margin-top:6px;line-height:1.6;}
+.doneStats{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap;}
+.ds{background:var(--card);border-radius:10px;padding:10px 14px;box-shadow:var(--sh);text-align:center;}
+.dsn{font-size:19px;font-weight:700;}
+.dsl{font-size:10px;color:var(--ink3);margin-top:2px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;}
+
+/* ── GHOST ── */
+.ghost{position:fixed;pointer-events:none;z-index:9999;font-size:12px;font-weight:700;padding:7px 13px;border-radius:30px;background:#12151a;color:#fff;transform:translate(-50%,-50%);white-space:nowrap;opacity:.9;}
+</style>
+</head>
+<body>
+
+<!-- DECKBLATT -->
+<div id="cover">
+  <div class="cv-school">Gesamtschule · Fach Chemie</div>
+  <div class="cv-title">Schriftliche Überprüfung<br>Chemische Reaktionen</div>
+  <div class="cv-sub">Klasse 10 · Schuljahr *</div>
+  <div class="cv-meta">
+    <div class="cv-row"><span class="cv-label">Aufgaben</span><span class="cv-val">47 Fragen</span></div>
+    <div class="cv-row"><span class="cv-label">Themen</span><span class="cv-val">4 Bereiche</span></div>
+    <div class="cv-row"><span class="cv-label">Hinweis</span><span class="cv-val">Einmaliger Versuch</span></div>
+  </div>
+  <div class="cv-rules">
+    Lies jede Frage sorgfältig durch. Bei Mehrfachauswahl können mehrere Antworten richtig sein. Beim Lückentext tippst du auf ein Wort und dann auf die Lücke. Am Ende siehst du dein Ergebnis. Der Test kann nur einmal gemacht werden.
+  </div>
+  <button class="cv-btn" onclick="startTest()">Test starten →</button>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="ti">⚗️</div>
+    <div><div class="tn">Chemie-Test Klasse 10</div><div class="tc">Chemische Reaktionen · Gesamtschule</div></div>
+    <div class="tr">
+      <span class="tp" id="pct">0%</span>
+      <svg width="32" height="32" class="rsvg" viewBox="0 0 32 32">
+        <circle class="rbg" cx="16" cy="16" r="13"/>
+        <circle class="rfg" id="rfg" cx="16" cy="16" r="13" stroke-dasharray="81.68" stroke-dashoffset="81.68"/>
+      </svg>
+    </div>
+  </div>
+  <div class="tw"><div class="tabs" id="tabs"></div></div>
+  <div class="srow">
+    <div class="sc stt"><div class="sn" id="sTt">0/0</div><div class="sl2">Beantwortet</div></div>
+  </div>
+  <main id="main"></main>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// FRAGEDATEN – Gesamtschule Klasse 10 · mittleres Niveau
+// t:'s'=Einzelauswahl | t:'m'=Mehrfachauswahl | t:'d'=Drag&Drop
+// t:'g'=Lückentext mit Pool | t:'f'=Freier Lückentext (Bonus)
+// ══════════════════════════════════════════════════════════════
+const DATA = [
+
+// ─────────────────────────────────────────────
+// THEMA 1 – Chemische Reaktionen & Reaktionstypen (13 Fragen)
+// ─────────────────────────────────────────────
+{id:'reak', label:'Reaktionen & Typen', ico:'🔬', qs:[
+
+  {t:'s', q:'Was entsteht bei einer chemischen Reaktion immer?',
+   o:['Dieselben Stoffe wie vorher, nur in anderer Form',
+      'Neue Stoffe mit anderen Eigenschaften',
+      'Nur Wärme, aber keine neuen Stoffe',
+      'Ausschließlich Gase'],
+   c:[1],
+   e:'Bei jeder chemischen Reaktion entstehen neue Stoffe (Produkte), die andere Eigenschaften haben als die Ausgangsstoffe (Edukte). Das ist das wichtigste Merkmal einer chemischen Reaktion.'},
+
+  {t:'s', q:'Holz verbrennt im Kamin. Was trifft auf diesen Vorgang zu?',
+   o:['Es ist ein physikalischer Vorgang, weil Wärme entsteht.',
+      'Es ist eine chemische Reaktion, weil neue Stoffe (Asche, CO₂, Wasser) entstehen.',
+      'Es ist eine chemische Reaktion, weil das Holz kleiner wird.',
+      'Es ist kein chemischer Vorgang, weil kein Metall beteiligt ist.'],
+   c:[1],
+   e:'Verbrennen ist eine chemische Reaktion: Holz + Sauerstoff → Kohlendioxid + Wasser + Asche. Es entstehen neue Stoffe mit völlig anderen Eigenschaften.'},
+
+  {t:'m', q:'Welche der folgenden Vorgänge sind chemische Reaktionen?',
+   o:['Eisen rostet (bildet Eisenoxid)',
+      'Wasser gefriert zu Eis',
+      'Zucker karamellisiert beim Erhitzen',
+      'Salz löst sich in Wasser',
+      'Brausepulver zischt in Wasser'],
+   c:[0,2,4],
+   e:'Chemische Reaktionen: Rosten (Eisen + Sauerstoff → Eisenoxid), Karamellisieren (Zucker zersetzt sich zu neuen Stoffen), Brausepulver (Kohlensäure entsteht). Gefrieren und Salz lösen sind physikalische Vorgänge – keine neuen Stoffe.'},
+
+  {t:'s', q:'Was ist eine Oxidation im einfachen Sinne?',
+   o:['Eine Reaktion mit Wasser',
+      'Eine Reaktion mit Sauerstoff',
+      'Das Auflösen eines Salzes',
+      'Das Schmelzen eines Metalls'],
+   c:[1],
+   e:'Oxidation = Reaktion mit Sauerstoff. Dabei entsteht ein Oxid (z.B. Eisenoxid beim Rosten, Kohlendioxid beim Verbrennen). Jede Verbrennung ist eine Oxidation.'},
+
+  {t:'d', q:'Ordne zu: Chemische Reaktion oder Physikalischer Vorgang?',
+   pairs:[{l:'Kerze verbrennt',tgt:'Chemische Reaktion'},
+          {l:'Wasser verdampft',tgt:'Physikalischer Vorgang'},
+          {l:'Eisen rostet',tgt:'Chemische Reaktion'},
+          {l:'Zucker löst sich in Tee',tgt:'Physikalischer Vorgang'},
+          {l:'Backpulver geht auf',tgt:'Chemische Reaktion'}],
+   cats:['Chemische Reaktion','Physikalischer Vorgang'],
+   e:'Chemische Reaktionen: neue Stoffe entstehen (Verbrennen, Rosten, Backpulver → CO₂). Physikalische Vorgänge: keine neuen Stoffe, nur Zustand ändert sich (Verdampfen, Lösen von Zucker).'},
+
+  {t:'s', q:'Was ist eine Synthese?',
+   o:['Ein Stoff wird in zwei oder mehr Stoffe zerlegt.',
+      'Zwei oder mehr Stoffe verbinden sich zu einem neuen Stoff.',
+      'Ein Stoff reagiert mit Wasser.',
+      'Eine Reaktion, die immer Wärme freisetzt.'],
+   c:[1],
+   e:'Synthese: A + B → C. Mehrere Ausgangsstoffe verbinden sich zu einem Produkt. Beispiel: Eisen + Schwefel → Eisensulfid. Das Gegenteil ist die Analyse (ein Stoff wird zerlegt).'},
+
+  {t:'s', q:'Was ist eine Analyse?',
+   o:['Zwei Stoffe verbinden sich zu einem.',
+      'Ein Stoff wird durch Energiezufuhr in zwei oder mehr Stoffe zerlegt.',
+      'Ein Stoff löst sich in Wasser.',
+      'Eine sehr schnelle Reaktion.'],
+   c:[1],
+   e:'Analyse: A → B + C. Ein Stoff wird zerlegt. Beispiel: Wasser → Wasserstoff + Sauerstoff (durch Elektrolyse). Meist wird dafür Energie benötigt.'},
+
+  {t:'m', q:'Welche Faktoren erhöhen die Reaktionsgeschwindigkeit?',
+   o:['Höhere Temperatur',
+      'Abkühlen auf 0 °C',
+      'Feineres Pulver statt grober Stücke',
+      'Höhere Konzentration der Stoffe',
+      'Weniger Stoff verwenden'],
+   c:[0,2,3],
+   e:'Schneller: höhere Temperatur (mehr Energie → mehr Kollisionen), feineres Pulver (größere Oberfläche), höhere Konzentration (mehr Teilchen). Abkühlen und weniger Stoff verlangsamen die Reaktion.'},
+
+  {t:'s', q:'Was ist die Aktivierungsenergie?',
+   o:['Die Energie, die bei der Reaktion insgesamt freigesetzt wird.',
+      'Die Mindestenergie, die gebraucht wird, damit eine Reaktion überhaupt startet.',
+      'Die Temperatur, bei der eine Reaktion stattfindet.',
+      'Die Energie der entstehenden Produkte.'],
+   c:[1],
+   e:'Aktivierungsenergie = Startenergie. Ohne sie läuft keine Reaktion – auch keine, die dann Wärme freisetzt. Beispiel: Das Feuerzeug liefert die Aktivierungsenergie zum Entzünden einer Kerze.'},
+
+  {t:'d', q:'Ordne: Synthese oder Analyse?',
+   pairs:[{l:'Eisen + Schwefel → Eisensulfid',tgt:'Synthese'},
+          {l:'Wasser → Wasserstoff + Sauerstoff',tgt:'Analyse'},
+          {l:'Kohlenstoff + Sauerstoff → Kohlendioxid',tgt:'Synthese'},
+          {l:'Calciumcarbonat → Calciumoxid + CO₂',tgt:'Analyse'},
+          {l:'Natrium + Chlor → Natriumchlorid',tgt:'Synthese'}],
+   cats:['Synthese','Analyse'],
+   e:'Synthese (A+B→C): Stoffe verbinden sich. Analyse (A→B+C): ein Stoff wird zerlegt. Merkhilfe: Synthese = zusammenbauen, Analyse = auseinandernehmen.'},
+
+  {t:'s', q:'Warum brennt Mehlstaub in einer Mühle so gefährlich?',
+   o:['Weil Mehl aus Metall besteht.',
+      'Weil Mehl als feines Pulver eine sehr große Oberfläche hat und deshalb extrem schnell mit Sauerstoff reagiert.',
+      'Weil Mehl einen sehr niedrigen Schmelzpunkt hat.',
+      'Weil in Mühlen kein Wasser vorhanden ist.'],
+   c:[1],
+   e:'Feines Pulver hat eine riesige Oberfläche im Verhältnis zum Volumen. Mehr Oberfläche = mehr Kontakt mit Sauerstoff = viel schnellere Reaktion. Mehlstaub kann sich explosionsartig entzünden.'},
+
+  {t:'m', q:'Welche Aussagen über Katalysatoren sind richtig?',
+   o:['Ein Katalysator beschleunigt eine Reaktion.',
+      'Ein Katalysator wird bei der Reaktion verbraucht.',
+      'Ein Katalysator senkt die Aktivierungsenergie.',
+      'Ein Katalysator ändert die entstehenden Produkte.',
+      'Katalysatoren werden in Autos eingesetzt.'],
+   c:[0,2,4],
+   e:'Katalysatoren: beschleunigen die Reaktion, senken die Aktivierungsenergie, werden selbst nicht verbraucht, ändern nicht die Produkte. Im Auto-Katalysator werden Schadstoffe (CO, NOx) in harmlosere Stoffe umgewandelt.'},
+
+  {t:'g', q:'Vervollständige den Text über chemische Reaktionen:',
+   text:'Bei einer chemischen Reaktion entstehen immer neue [L1] mit anderen Eigenschaften. Die Ausgangsstoffe nennt man [L2], die entstehenden Stoffe heißen [L3]. Eine Reaktion mit Sauerstoff nennt man [L4]. Die [L5] ist die Mindestenergie, die eine Reaktion zum Starten benötigt.',
+   gaps:{L1:'Stoffe',L2:'Edukte',L3:'Produkte',L4:'Oxidation',L5:'Aktivierungsenergie'},
+   pool:['Stoffe','Edukte','Produkte','Oxidation','Aktivierungsenergie','Katalysator','Analyse','Wärme','Energie'],
+   e:'Chemische Reaktion: Edukte → Produkte (neue Stoffe). Oxidation = Reaktion mit Sauerstoff. Aktivierungsenergie = nötige Startenergie.'},
+]},
+
+// ─────────────────────────────────────────────
+// THEMA 2 – Energie bei Reaktionen (12 Fragen)
+// ─────────────────────────────────────────────
+{id:'ener', label:'Energie bei Reaktionen', ico:'🔥', qs:[
+
+  {t:'s', q:'Was kennzeichnet eine exotherme Reaktion?',
+   o:['Es wird Energie von außen zugeführt.',
+      'Es wird Energie in Form von Wärme oder Licht abgegeben.',
+      'Die Temperatur sinkt dabei immer.',
+      'Es entstehen keine neuen Stoffe.'],
+   c:[1],
+   e:'Exotherm = Energie wird nach außen abgegeben (griech. „exo" = außen, „therm" = Wärme). Die Umgebung wird wärmer. Beispiele: Verbrennung, Rosten, viele Verbrennungsreaktionen.'},
+
+  {t:'s', q:'Was kennzeichnet eine endotherme Reaktion?',
+   o:['Wärme wird an die Umgebung abgegeben.',
+      'Die Reaktion gibt Licht ab.',
+      'Energie muss zugeführt werden – die Umgebung kühlt sich ab.',
+      'Es entstehen immer Gase.'],
+   c:[2],
+   e:'Endotherm = Energie wird aufgenommen (griech. „endo" = innen). Die Umgebung kühlt sich ab. Beispiele: Kühlpack (Ammoniumnitrat löst sich), Photosynthese, Kalkstein-Zersetzung.'},
+
+  {t:'d', q:'Ordne zu: exotherm oder endotherm?',
+   pairs:[{l:'Holz verbrennt – es wird warm',tgt:'Exotherm'},
+          {l:'Kühlpack wird kalt beim Aktivieren',tgt:'Endotherm'},
+          {l:'Eisenpulver + Sauerstoff → Eisenoxid (Handwärmer)',tgt:'Exotherm'},
+          {l:'Photosynthese (Pflanzen brauchen Sonnenlicht)',tgt:'Endotherm'},
+          {l:'Sprengstoff explodiert',tgt:'Exotherm'}],
+   cats:['Exotherm','Endotherm'],
+   e:'Exotherm: Wärme wird frei → Umgebung wird wärmer (Verbrennung, Handwärmer, Explosion). Endotherm: Wärme wird aufgenommen → Umgebung kühlt ab (Kühlpack, Photosynthese).'},
+
+  {t:'s', q:'Was zeigt ein Energiediagramm (Reaktionskoordinaten-Diagramm)?',
+   o:['Wie schnell die Reaktion abläuft.',
+      'Den Energieverlauf: Wo liegt die Aktivierungsenergie, wie viel Energie wird insgesamt frei oder aufgenommen.',
+      'Die Farbe der entstehenden Stoffe.',
+      'Die Konzentration der Stoffe über die Zeit.'],
+   c:[1],
+   e:'Im Energiediagramm sieht man: die Aktivierungsenergie (der „Berg"), den Energieinhalt von Edukten und Produkten, und ob die Reaktion exo- oder endotherm ist (Differenz = Reaktionsenthalpie ΔH).'},
+
+  {t:'s', q:'Ein Handwärmer wird warm, wenn du ihn aktivierst. Was gilt für diese Reaktion?',
+   o:['Sie ist endotherm, weil Energie benötigt wird.',
+      'Sie ist exotherm, weil Energie in Form von Wärme freigesetzt wird.',
+      'Sie ist weder exo- noch endotherm.',
+      'Sie gibt Licht, keine Wärme ab.'],
+   c:[1],
+   e:'Handwärmer: Eisenpulver + Sauerstoff → Eisenoxid. Diese Oxidation ist exotherm – Energie wird als Wärme freigesetzt. Die Reaktion läuft langsam ab, damit es gemütlich warm wird statt heiß.'},
+
+  {t:'m', q:'Welche Aussagen zu exothermen Reaktionen stimmen?',
+   o:['Die Produkte haben weniger Energie als die Edukte.',
+      'Die Reaktionsenthalpie ΔH ist negativ.',
+      'Die Umgebung wird kälter.',
+      'Wärme wird an die Umgebung abgegeben.',
+      'Ein Beispiel ist die Verbrennung von Benzin.'],
+   c:[0,1,3,4],
+   e:'Exotherm: Edukte haben mehr Energie als Produkte (Differenz wird frei), ΔH < 0, Umgebung wird wärmer. Verbrennung von Benzin im Motor ist klassisch exotherm.'},
+
+  {t:'s', q:'Warum muss man ein Feuer anzünden, obwohl es dann Wärme freisetzt?',
+   o:['Weil Holz kein gutes Brennmaterial ist.',
+      'Weil man die Aktivierungsenergie zuführen muss, damit die Reaktion starten kann.',
+      'Weil Feuer ohne Anzünden endotherm wäre.',
+      'Weil Sauerstoff erst erzeugt werden muss.'],
+   c:[1],
+   e:'Auch exotherme Reaktionen brauchen eine Startenergie (Aktivierungsenergie). Das Feuerzeug liefert diese. Danach läuft die Reaktion selbst weiter und gibt mehr Energie frei als man zum Starten brauchte.'},
+
+  {t:'s', q:'Was macht ein Katalysator mit der Aktivierungsenergie?',
+   o:['Er erhöht sie, damit die Reaktion langsamer wird.',
+      'Er lässt sie unverändert.',
+      'Er senkt sie – die Reaktion kann leichter starten.',
+      'Er verdoppelt sie.'],
+   c:[2],
+   e:'Katalysator senkt die Aktivierungsenergie = der „Energieberg" im Diagramm wird niedriger. Dadurch läuft die Reaktion schneller, weil mehr Teilchen die nötige Energie aufbringen können.'},
+
+  {t:'m', q:'Welche der folgenden sind endotherme Vorgänge?',
+   o:['Kühlpack wird kalt',
+      'Lagerfeuer brennt',
+      'Photosynthese in Pflanzen',
+      'Rost bildet sich auf Eisen',
+      'Eis schmilzt (physikalisch, braucht aber Energie)'],
+   c:[0,2,4],
+   e:'Endotherm (Energie wird aufgenommen): Kühlpack, Photosynthese (Lichtenergie wird gespeichert), Schmelzen von Eis. Lagerfeuer und Rosten sind exotherm.'},
+
+  {t:'d', q:'Ordne die Begriffe dem Energiediagramm zu:',
+   pairs:[{l:'Höhe des Energiebergs',tgt:'Aktivierungsenergie'},
+          {l:'ΔH < 0',tgt:'Exotherme Reaktion'},
+          {l:'ΔH > 0',tgt:'Endotherme Reaktion'},
+          {l:'Energie der Ausgangsstoffe',tgt:'Enthalpie der Edukte'},
+          {l:'Energie der Endprodukte',tgt:'Enthalpie der Produkte'}],
+   cats:['Aktivierungsenergie','Exotherme Reaktion','Endotherme Reaktion','Enthalpie der Edukte','Enthalpie der Produkte'],
+   e:'Aktivierungsenergie = Höhe des Bergs. ΔH < 0: Produkte energieärmer → exotherm. ΔH > 0: Produkte energiereicher → endotherm. Edukte und Produkte haben jeweils ihre eigene Enthalpie.'},
+
+  {t:'s', q:'Welche Reaktion ist ein gutes Beispiel für eine endotherme Reaktion im Alltag?',
+   o:['Verbrennung von Benzin im Auto',
+      'Explosion eines Feuerwerkskörpers',
+      'Kühlpack: Ammoniumnitrat löst sich in Wasser und wird kalt',
+      'Rosten eines Eisenzauns'],
+   c:[2],
+   e:'Kühlpack: Ammoniumnitrat löst sich in Wasser – dabei wird Energie aus der Umgebung aufgenommen, die Temperatur sinkt. Das ist endotherm. Die anderen sind alle exotherm.'},
+
+  {t:'g', q:'Vervollständige den Text über Energetik:',
+   text:'Reaktionen, bei denen Energie freigesetzt wird, heißen [L1]. Reaktionen, bei denen Energie aufgenommen wird, heißen [L2]. Die [L3] gibt die Energiedifferenz zwischen Edukten und Produkten an. Ein Katalysator senkt die [L4], ohne selbst verbraucht zu werden.',
+   gaps:{L1:'exotherm',L2:'endotherm',L3:'Reaktionsenthalpie',L4:'Aktivierungsenergie'},
+   pool:['exotherm','endotherm','Reaktionsenthalpie','Aktivierungsenergie','Temperatur','Konzentration','Katalysator','Wärme'],
+   e:'Exotherm: Energie frei (ΔH < 0). Endotherm: Energie wird aufgenommen (ΔH > 0). Reaktionsenthalpie = Energiedifferenz. Katalysator senkt Aktivierungsenergie.'},
+]},
+
+// ─────────────────────────────────────────────
+// THEMA 3 – Säuren & Basen (12 Fragen)
+// ─────────────────────────────────────────────
+{id:'saur', label:'Säuren & Basen', ico:'🧪', qs:[
+
+  {t:'s', q:'Was ist eine Säure?',
+   o:['Ein Stoff, der sich in Wasser auflöst und den pH-Wert über 7 bringt.',
+      'Ein Stoff, der in Wasser gelöst sauer ist und einen pH-Wert unter 7 hat.',
+      'Ein Stoff, der immer fest ist.',
+      'Ein Stoff, der nur in der Industrie vorkommt.'],
+   c:[1],
+   e:'Säuren schmecken sauer (Achtung: nie einfach probieren!) und haben einen pH-Wert unter 7. Bekannte Säuren aus dem Alltag: Zitronensäure (Zitrone), Essigsäure (Essig), Magensäure.'},
+
+  {t:'s', q:'Was ist eine Base (Lauge)?',
+   o:['Ein Stoff mit pH-Wert unter 7, der sauer ist.',
+      'Ein Stoff mit pH-Wert über 7, der sich seifig anfühlt und ätzend sein kann.',
+      'Ein Stoff, der immer flüssig ist.',
+      'Ein Stoff, der nur mit Metallen reagiert.'],
+   c:[1],
+   e:'Basen haben einen pH-Wert über 7. Sie fühlen sich oft seifig an und können ätzend sein. Bekannte Basen: Backpulver, Seifenwasser, Natronlauge (in Rohrreinigern).'},
+
+  {t:'s', q:'Was zeigt der pH-Wert an?',
+   o:['Wie schwer ein Stoff ist.',
+      'Ob ein Stoff sauer, neutral oder basisch ist.',
+      'Wie schnell eine Reaktion abläuft.',
+      'Wie viele Atome ein Stoff hat.'],
+   c:[1],
+   e:'Der pH-Wert zeigt an, ob etwas sauer (unter 7), neutral (7) oder basisch (über 7) ist. Die Skala geht von 0 bis 14. pH 0 ist sehr stark sauer, pH 14 sehr stark basisch.'},
+
+  {t:'s', q:'Welchen pH-Wert hat reines Wasser?',
+   o:['pH = 0',
+      'pH = 14',
+      'pH = 7',
+      'pH = 3'],
+   c:[2],
+   e:'Reines Wasser ist neutral und hat pH = 7. Das ist der Mittelwert der pH-Skala. Leitungswasser kann leicht abweichen (pH 6,5–8,5), ist aber ungefähr neutral.'},
+
+  {t:'d', q:'Ordne die Stoffe zu: Säure oder Base?',
+   pairs:[{l:'Zitronensaft (pH 2)',tgt:'Säure'},
+          {l:'Natronlauge (pH 13)',tgt:'Base'},
+          {l:'Essig (pH 3)',tgt:'Säure'},
+          {l:'Seifenwasser (pH 9)',tgt:'Base'},
+          {l:'Magensäure (pH 1)',tgt:'Säure'}],
+   cats:['Säure','Base'],
+   e:'Säuren: pH unter 7 (Zitronensaft, Essig, Magensäure). Basen: pH über 7 (Natronlauge, Seifenwasser). Alltags-Merkhilfe: Sauer = Zitrone, Basisch = Seife.'},
+
+  {t:'s', q:'Was entsteht, wenn eine Säure und eine Base zusammenreagieren?',
+   o:['Es entsteht immer ein Gas.',
+      'Es entsteht Salz und Wasser – das nennt man Neutralisation.',
+      'Es entsteht reiner Sauerstoff.',
+      'Nichts passiert, sie heben sich einfach auf.'],
+   c:[1],
+   e:'Säure + Base → Salz + Wasser. Diesen Vorgang nennt man Neutralisation, weil der pH-Wert sich Richtung 7 (neutral) verschiebt. Beispiel: Magensäure + Backpulver → Kochsalz + Wasser + CO₂.'},
+
+  {t:'g', q:'Vervollständige den Text über Säuren und Basen:',
+   text:'Säuren haben einen pH-Wert [L1] als 7. Basen haben einen pH-Wert [L2] als 7. Reines Wasser ist [L3] und hat pH = 7. Wenn Säure und Base miteinander reagieren, nennt man das [L4]. Dabei entstehen [L5] und Wasser.',
+   gaps:{L1:'kleiner',L2:'größer',L3:'neutral',L4:'Neutralisation',L5:'Salz'},
+   pool:['kleiner','größer','neutral','sauer','Neutralisation','Oxidation','Salz','Gas','Wasser'],
+   e:'Säuren: pH unter 7. Basen: pH über 7. Wasser: pH = 7 = neutral. Säure + Base → Neutralisation → Salz + Wasser.'},
+
+  {t:'g', q:'Wir haben im Unterricht einen wichtigen Satz gelernt. Setze die fehlenden Wörter ein:\n„Der pH-Wert ist der [L1] [L2] Logarithmus der Wasserstoff-Ionen-[L3]."',
+   text:'Der pH-Wert ist der [L1] [L2] Logarithmus der Wasserstoff-Ionen-[L3].',
+   gaps:{L1:'negativ',L2:'dekadische',L3:'Aktivität'},
+   pool:['negativ','positiv','dekadische','natürliche','Aktivität','Konzentration','Menge','Energie'],
+   e:'Vollständig: „Der pH-Wert ist der negativ dekadische Logarithmus der Wasserstoff-Ionen-Aktivität." Dekadisch = Logarithmus zur Basis 10. Negativ, weil die H⁺-Konzentration eine sehr kleine Zahl ist – durch das Minuszeichen wird daraus eine handliche Zahl zwischen 0 und 14.'},
+]},
+
+// ─────────────────────────────────────────────
+// THEMA 4 – Redox & Elektrochemie (13 Fragen + 1 Bonus)
+// ─────────────────────────────────────────────
+{id:'redox', label:'Redox & Elektrochemie', ico:'⚡', qs:[
+
+  {t:'s', q:'Was versteht man unter Oxidation im erweiterten Sinne?',
+   o:['Eine Reaktion, bei der ein Stoff Elektronen aufnimmt.',
+      'Eine Reaktion, bei der ein Stoff Elektronen abgibt (Elektronenabgabe).',
+      'Eine Reaktion, die immer mit Wasser abläuft.',
+      'Das Auflösen eines Metalls in Wasser.'],
+   c:[1],
+   e:'Oxidation = Elektronenabgabe. Der oxidierte Stoff gibt Elektronen ab, seine Ladung (Oxidationszahl) steigt. Merke: OIL – Oxidation Is Loss (of electrons).'},
+
+  {t:'s', q:'Was versteht man unter Reduktion?',
+   o:['Elektronenabgabe – die Oxidationszahl steigt.',
+      'Elektronenaufnahme – die Oxidationszahl sinkt.',
+      'Eine Reaktion mit Sauerstoff.',
+      'Das Schmelzen eines Metalls.'],
+   c:[1],
+   e:'Reduktion = Elektronenaufnahme. Der reduzierte Stoff nimmt Elektronen auf, seine Ladung (Oxidationszahl) sinkt. Merke: RIG – Reduction Is Gain (of electrons).'},
+
+  {t:'s', q:'Was passiert immer gleichzeitig bei einer Redoxreaktion?',
+   o:['Nur Oxidation, keine Reduktion.',
+      'Oxidation und Reduktion laufen gleichzeitig ab – einer gibt Elektronen ab, ein anderer nimmt sie auf.',
+      'Nur Reduktion findet statt.',
+      'Beide Stoffe werden oxidiert.'],
+   c:[1],
+   e:'Oxidation und Reduktion sind untrennbar: Was ein Stoff abgibt (Elektronen), nimmt ein anderer auf. Man nennt das eine Redoxreaktion. Ohne Oxidation keine Reduktion und umgekehrt.'},
+
+  {t:'d', q:'Ordne zu: Oxidation oder Reduktion?',
+   pairs:[{l:'Fe → Fe²⁺ + 2e⁻ (Eisen gibt Elektronen ab)',tgt:'Oxidation'},
+          {l:'Cu²⁺ + 2e⁻ → Cu (Kupfer nimmt Elektronen auf)',tgt:'Reduktion'},
+          {l:'Zn → Zn²⁺ + 2e⁻',tgt:'Oxidation'},
+          {l:'2H⁺ + 2e⁻ → H₂',tgt:'Reduktion'},
+          {l:'Na → Na⁺ + e⁻',tgt:'Oxidation'}],
+   cats:['Oxidation','Reduktion'],
+   e:'Oxidation: Elektronen abgeben (→ positiver geladen, OZ steigt). Reduktion: Elektronen aufnehmen (→ neutraler, OZ sinkt). Merke: OIL RIG.'},
+
+  {t:'s', q:'Was ist Korrosion?',
+   o:['Das Schmelzen eines Metalls durch Hitze.',
+      'Die unerwünschte Zerstörung eines Metalls durch eine chemische Reaktion, z.B. Rosten.',
+      'Das Polieren einer Metalloberfläche.',
+      'Das Lösen von Salzen in Wasser.'],
+   c:[1],
+   e:'Korrosion = unerwünschte chemische Zerstörung von Metallen. Rosten: 4 Fe + 3 O₂ + 6 H₂O → 4 Fe(OH)₃ → Fe₂O₃ (Rost). Wasser und Sauerstoff beschleunigen den Prozess, Salzwasser noch mehr.'},
+
+  {t:'m', q:'Welche Maßnahmen schützen Eisen vor Korrosion?',
+   o:['Verzinken (Zinkschicht aufbringen)',
+      'Mit Öl oder Fett bedecken',
+      'Im Salzwasser lagern',
+      'Lackieren',
+      'Legieren mit Chrom (→ Edelstahl)'],
+   c:[0,1,3,4],
+   e:'Korrosionsschutz: Verzinken (Zink schützt als Opferanode), Öl/Fett (schließt Sauerstoff aus), Lackieren (Schutzschicht), Edelstahl (Chrom bildet Passivschicht). Salzwasser beschleunigt Korrosion.'},
+
+  {t:'s', q:'Was ist Elektrolyse?',
+   o:['Eine spontane Reaktion, die elektrische Energie erzeugt.',
+      'Das Zerlegen eines Stoffes durch elektrischen Strom.',
+      'Das Auflösen von Salzen in Wasser.',
+      'Eine Reaktion, die nur bei sehr hohen Temperaturen stattfindet.'],
+   c:[1],
+   e:'Elektrolyse: Elektrischer Strom erzwingt eine chemische Reaktion (Zerlegung). Beispiel: Wasser-Elektrolyse → Wasserstoff + Sauerstoff. Es wird elektrische Energie zugeführt.'},
+
+  {t:'s', q:'Was entsteht bei der Elektrolyse von Wasser an der Kathode (Minuspol)?',
+   o:['Sauerstoff',
+      'Wasserstoff',
+      'Wasser',
+      'Kohlendioxid'],
+   c:[1],
+   e:'Kathode (−): Hier werden H⁺-Ionen reduziert → Wasserstoff entsteht. Anode (+): Hier werden OH⁻-Ionen oxidiert → Sauerstoff entsteht. Es bildet sich doppelt so viel Wasserstoff wie Sauerstoff (2:1).'},
+
+  {t:'s', q:'Was ist eine galvanische Zelle (Batterie)?',
+   o:['Eine Zelle, die elektrischen Strom nutzt, um Stoffe zu zersetzen.',
+      'Eine Zelle, bei der eine chemische Reaktion spontan elektrischen Strom erzeugt.',
+      'Ein Behälter zum Aufbewahren von Säuren.',
+      'Eine Zelle, die nur bei hohen Temperaturen funktioniert.'],
+   c:[1],
+   e:'Galvanische Zelle (Batterie, Akkumulator): Eine spontane Redoxreaktion erzeugt elektrischen Strom. Das unedlere Metall oxidiert, das edlere wird reduziert. Der Elektronenfluss erzeugt den Strom.'},
+
+  {t:'d', q:'Ordne Anode und Kathode ihren Eigenschaften zu:',
+   pairs:[{l:'Oxidation findet statt',tgt:'Anode'},
+          {l:'Reduktion findet statt',tgt:'Kathode'},
+          {l:'Elektronen werden abgegeben',tgt:'Anode'},
+          {l:'Elektronen werden aufgenommen',tgt:'Kathode'},
+          {l:'Bei Elektrolyse: Pluspol',tgt:'Anode'}],
+   cats:['Anode','Kathode'],
+   e:'Anode: Oxidation, Elektronenabgabe, Pluspol (Elektrolyse). Kathode: Reduktion, Elektronenaufnahme, Minuspol (Elektrolyse). Merke: OAR KAT (Oxidation An Anode, Reduktion an KAThode).'},
+
+  {t:'m', q:'Welche Aussagen zur Elektrolyse von Wasser stimmen?',
+   o:['An der Kathode entsteht Wasserstoff.',
+      'An der Anode entsteht Sauerstoff.',
+      'Die Reaktion läuft ohne Strom von selbst ab.',
+      'Das Volumenverhältnis H₂ : O₂ ist 2 : 1.',
+      'Es handelt sich um eine Redoxreaktion.'],
+   c:[0,1,3,4],
+   e:'Wasser-Elektrolyse: Kathode → H₂, Anode → O₂. Volumenverhältnis 2:1 (2H₂O → 2H₂ + O₂). Es ist eine Redoxreaktion. Die Reaktion läuft NICHT spontan – man braucht elektrischen Strom.'},
+
+  {t:'s', q:'Welches Metall schützt Eisen als sogenannte Opferanode?',
+   o:['Kupfer, weil es edler ist',
+      'Zink, weil es unedler ist und zuerst oxidiert',
+      'Gold, weil es besonders wertvoll ist',
+      'Silber, weil es gut leitet'],
+   c:[1],
+   e:'Opferanode: Zink ist unedler als Eisen und oxidiert bevorzugt. Solange Zink vorhanden ist, wird das Eisen geschützt. Das Zink „opfert" sich. Anwendung: Verzinkung von Stahl, Schiffsrümpfe.'},
+
+  {t:'g', q:'Vervollständige den Text über Redoxreaktionen:',
+   text:'Bei Redoxreaktionen werden [L1] übertragen. Der Stoff, der Elektronen abgibt, wird [L2]. Der Stoff, der Elektronen aufnimmt, wird [L3]. Bei der [L4] wird durch elektrischen Strom eine chemische Reaktion erzwungen. Das unerwünschte Zersetzen von Metallen nennt man [L5].',
+   gaps:{L1:'Elektronen',L2:'oxidiert',L3:'reduziert',L4:'Elektrolyse',L5:'Korrosion'},
+   pool:['Elektronen',  'Protonen','oxidiert','reduziert','Elektrolyse','Synthese','Korrosion','Katalyse','Ionen'],
+   e:'Redox: Elektronenübertragung. Oxidation = Elektronenabgabe. Reduktion = Elektronenaufnahme. Elektrolyse: Strom erzwingt Reaktion. Korrosion = Metallzerstörung (z.B. Rosten).'},
+
+  // BONUS – Freier Lückentext
+  {t:'f', q:'Zusatzaufgabe – Freier Lückentext: Schreib passende Begriffe in die Lücken (kein Wortpool – überlege selbst!)',
+   text:'Wenn Eisen mit Sauerstoff und Wasser reagiert, nennt man das [?]. Dabei wird Eisen [?] (es gibt Elektronen ab). Das entstandene Produkt heißt [?]. Um Eisen zu schützen, kann man es [?]. Zink schützt Eisen, weil es [?] als Eisen ist und daher zuerst reagiert.',
+   blanks:5,
+   solution:['Korrosion / Rosten','oxidiert','Eisenoxid / Rost','verzinken / lackieren','unedler'],
+   e:'Rosten = Korrosion: Eisen wird oxidiert (gibt Elektronen ab) → Eisenoxid (Fe₂O₃) = Rost entsteht. Schutz: Verzinken, Lackieren, Ölen. Zink ist unedler → oxidiert zuerst → schützt Eisen.'},
+]},
+
+];
+
+// ══════════════════════════════════════════════
+// GERÄTESPERRE
+// ══════════════════════════════════════════════
+const STORAGE_KEY = 'chemtest_gs_kl10_v1';
+function checkLock(){
+  const s = localStorage.getItem(STORAGE_KEY);
+  if(!s) return false;
+  try{ return JSON.parse(s); } catch(e){ return false; }
+}
+function saveLock(r){ localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); }
+
+function showLocked(result){
+  document.getElementById('cover').classList.add('hide');
+  document.getElementById('app').style.display = 'none';
+  const pct = Math.round(result.ok / result.total * 100);
+  const emoji = pct >= 75 ? '🏆' : pct >= 50 ? '👍' : '📚';
+  const msg = pct >= 75 ? 'Sehr gut gemacht!' : pct >= 50 ? 'Gute Leistung!' : 'Weiter üben!';
+  const d = document.createElement('div');
+  d.style.cssText = 'min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;background:#12151a;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;';
+  d.innerHTML = `<div style="max-width:380px;width:100%;text-align:center;">
+    <div style="font-size:58px;margin-bottom:16px;">${emoji}</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:3px;color:#5a6278;margin-bottom:10px;text-transform:uppercase;">Gesamtschule · Chemie Klasse 10</div>
+    <div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Test abgeschlossen</div>
+    <div style="font-size:13px;color:#7a8499;line-height:1.7;margin-bottom:28px;">Dieser Test kann auf diesem Gerät nur einmal durchgeführt werden.</div>
+    <div style="font-size:72px;font-weight:900;color:#fff;letter-spacing:-3px;line-height:1;">${pct}%</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#5a6278;text-transform:uppercase;margin-bottom:24px;margin-top:4px;">Dein Ergebnis</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;">
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#1a7a4a;">${result.ok}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">RICHTIG</div>
+      </div>
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#b5202a;">${result.no}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">FALSCH</div>
+      </div>
+      <div style="background:#1a1f2e;border-radius:12px;padding:14px 20px;text-align:center;">
+        <div style="font-size:24px;font-weight:700;color:#c8d0e0;">${result.total}</div>
+        <div style="font-size:10px;color:#5a6278;font-weight:700;margin-top:3px;letter-spacing:.5px;">GESAMT</div>
+      </div>
+    </div>
+    <div style="font-size:16px;font-weight:700;color:#c8d0e0;">${msg}</div>
+  </div>`;
+  document.body.appendChild(d);
+}
+
+// ══════════════════════════════════════════════
+// START
+// ══════════════════════════════════════════════
+const existing = checkLock();
+if(existing){ setTimeout(()=> showLocked(existing), 100); }
+
+function startTest(){
+  document.getElementById('cover').classList.add('hide');
+  document.getElementById('app').style.opacity = '1';
+}
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+const totalQ = DATA.reduce((s,t)=>s+t.qs.length, 0);
+const ST = {act:0, ans:{}, ok:0, no:0, done:0, total: totalQ, shuffle:{}};
+let dragSrc = null, ghost = null;
+
+function upd(){
+  document.getElementById('sTt').textContent = ST.done + '/' + ST.total;
+  const p = Math.round(ST.done / ST.total * 100);
+  document.getElementById('pct').textContent = p + '%';
+  const circ = 2 * Math.PI * 13;
+  document.getElementById('rfg').style.strokeDashoffset = circ - (circ * ST.done / ST.total);
+  if(ST.done === ST.total && ST.total > 0){
+    saveLock({ok:ST.ok, no:ST.no, total:ST.total, date:new Date().toISOString()});
+    setTimeout(showFinalScreen, 600);
+  }
+}
+
+function showFinalScreen(){
+  const pct = Math.round(ST.ok / ST.total * 100);
+  const emoji = pct >= 75 ? '🏆' : pct >= 50 ? '👍' : '📚';
+  const msg = pct >= 75 ? 'Sehr gut! Du hast den Stoff gut verstanden.' : pct >= 50 ? 'Solide Leistung – noch etwas Übung schadet nicht.' : 'Schau dir die Erklärungen nochmal an.';
+  const grade = pct >= 87 ? '1' : pct >= 75 ? '2' : pct >= 62 ? '3' : pct >= 50 ? '4' : pct >= 37 ? '5' : '6';
+  const main = document.getElementById('main');
+  const fin = document.createElement('div'); fin.className = 'finalW';
+  fin.innerHTML = `
+    <div class="finalEmoji">${emoji}</div>
+    <div class="finalTitle">Test abgeschlossen!</div>
+    <div class="finalSub">Du hast alle ${ST.total} Aufgaben bearbeitet.</div>
+    <div class="finalPct" style="color:${pct>=75?'var(--green)':pct>=50?'var(--gold)':'var(--red)'}">${pct}%</div>
+    <div class="finalPctLabel">Dein Ergebnis</div>
+    <div class="finalGrid">
+      <div class="fg"><div class="fgn" style="color:var(--green)">${ST.ok}</div><div class="fgl">Richtig</div></div>
+      <div class="fg"><div class="fgn" style="color:var(--red)">${ST.no}</div><div class="fgl">Falsch</div></div>
+      <div class="fg"><div class="fgn">${ST.total}</div><div class="fgl">Gesamt</div></div>
+      <div class="fg"><div class="fgn" style="color:var(--blue)">${grade}</div><div class="fgl">Note (ca.)</div></div>
+    </div>
+    <div class="finalNote">${msg}</div>`;
+  main.insertBefore(fin, main.firstChild);
+  fin.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function buildTabs(){
+  const el = document.getElementById('tabs'); el.innerHTML = '';
+  DATA.forEach((t, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === ST.act ? ' active' : '');
+    b.textContent = t.ico + ' ' + t.label;
+    b.onclick = () => { ST.act = i; buildTabs(); render(i); };
+    el.appendChild(b);
+  });
+}
+
+function render(ti){
+  const tp = DATA[ti];
+  const m = document.getElementById('main'); m.innerHTML = '';
+  const sec = document.createElement('div'); sec.className = 'stitle';
+  sec.textContent = tp.ico + '  ' + tp.label;
+  m.appendChild(sec);
+  let all = true;
+  tp.qs.forEach((q, qi) => {
+    const k = ti + '-' + qi;
+    if(!ST.ans[k]) all = false;
+    m.appendChild(mkCard(q, k, qi + 1, tp.qs.length));
+  });
+  if(all){
+    const d = document.createElement('div'); d.className = 'doneW';
+    d.innerHTML = `<div class="doneI">✓</div>
+      <div class="doneH">Thema abgeschlossen</div>
+      <div class="doneSub">Alle ${tp.qs.length} Aufgaben wurden gespeichert.<br>Das Ergebnis siehst du am Ende des Tests.</div>`;
+    m.appendChild(d);
+  }
+  window.scrollTo(0,0);
+}
+
+function mkCard(q, k, num, tot){
+  const already = ST.ans[k];
+  const card = document.createElement('div'); card.className = 'card'; card.id = 'qc-' + k;
+  const ch = document.createElement('div'); ch.className = 'ch';
+  const meta = document.createElement('div'); meta.className = 'qmeta';
+  const qn = document.createElement('span'); qn.className = 'qnum';
+  qn.textContent = 'AUFGABE ' + num + ' / ' + tot; meta.appendChild(qn);
+  const bmap = {s:'bs',m:'bm',d:'bd',g:'bl',f:'bl'};
+  const blab = {s:'Einzelauswahl',m:'Mehrfachauswahl',d:'Zuordnung',g:'Lückentext',f:'Zusatzaufgabe'};
+  const badge = document.createElement('span');
+  badge.className = 'qbadge ' + (bmap[q.t]||'bs');
+  badge.textContent = blab[q.t]||'Aufgabe';
+  meta.appendChild(badge);
+  if(already){
+    const db = document.createElement('span');
+    db.className = 'dbadge';
+    db.style.cssText='background:var(--blue-l);color:var(--blue);';
+    db.textContent = '✓ Gespeichert';
+    meta.appendChild(db);
+  }
+  ch.appendChild(meta);
+  const qt = document.createElement('div'); qt.className = 'qtext';
+  qt.innerHTML = q.q.replace(/\n/g,'<br>'); ch.appendChild(qt);
+  if(q.t === 'm'){
+    const h = document.createElement('div'); h.className = 'qhint';
+    h.textContent = 'Hinweis: Es können mehrere Antworten richtig sein!'; ch.appendChild(h);
+  }
+  card.appendChild(ch);
+  const cb = document.createElement('div'); cb.className = 'cb';
+  if(q.t === 'd') mkDrag(cb, q, k, already);
+  else if(q.t === 'g') mkGap(cb, q, k, already);
+  else if(q.t === 'f') mkFree(cb, q, k, already);
+  else mkChoice(cb, q, k, already);
+  card.appendChild(cb);
+  return card;
+}
+
+function mkChoice(cb, q, k, already){
+  const opts = document.createElement('div'); opts.className = 'opts';
+  const sel = new Set();
+  if(!ST.shuffle[k]){
+    const idx = q.o.map((_,i)=>i);
+    for(let i=idx.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]];}
+    ST.shuffle[k] = idx;
+  }
+  const shuffledIdx = ST.shuffle[k];
+  shuffledIdx.forEach((origIdx, displayPos) => {
+    const btn = document.createElement('button'); btn.className = 'opt';
+    if(already){
+      btn.disabled = true;
+      if(q.c.includes(origIdx)) btn.classList.add('ok');
+      else if(already.sel && already.sel.includes(origIdx)) btn.classList.add('no');
+    }
+    const oc = document.createElement('span'); oc.className = 'oc';
+    oc.textContent = String.fromCharCode(65 + displayPos);
+    btn.appendChild(oc);
+    const sp = document.createElement('span'); sp.textContent = q.o[origIdx]; btn.appendChild(sp);
+    if(!already){
+      btn.onclick = () => {
+        if(q.t==='s'){ opts.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel')); sel.clear(); }
+        if(btn.classList.contains('sel')){ btn.classList.remove('sel'); sel.delete(origIdx); }
+        else{ btn.classList.add('sel'); sel.add(origIdx); }
+        ck.disabled = sel.size === 0;
+      };
+    }
+    opts.appendChild(btn);
+  });
+  cb.appendChild(opts);
+  const ck = document.createElement('button'); ck.className = 'btnck';
+  ck.textContent = 'Antwort speichern'; ck.disabled = true;
+  if(already) ck.style.display = 'none';
+  const nx = document.createElement('button'); nx.className = 'btnnx'; nx.textContent = 'Weiter →';
+  const saved = document.createElement('div');
+  saved.style.cssText = 'display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-size:13px;font-weight:700;text-align:center;animation:si .22s ease;';
+  saved.textContent = '✓ Antwort gespeichert';
+  if(already){ saved.style.display='block'; }
+  ck.onclick = () => {
+    const sv=[...sel];
+    const ok=JSON.stringify(sv.slice().sort((a,b)=>a-b))===JSON.stringify([...q.c].sort((a,b)=>a-b));
+    ST.ans[k]={sel:sv,ok}; ok?ST.ok++:ST.no++; ST.done++; upd();
+    opts.querySelectorAll('.opt').forEach(b=>{ b.disabled=true; });
+    saved.style.display='block';
+    ck.style.display='none'; nx.style.display='block'; setBadge(k,null);
+  };
+  nx.onclick=()=>nxt(k);
+  cb.appendChild(ck); cb.appendChild(nx); cb.appendChild(saved);
+}
+
+function mkDrag(cb, q, k, already){
+  const tmap={};
+  const pl=document.createElement('div'); pl.className='dplbl';
+  pl.textContent='Begriffe antippen und in das richtige Feld ziehen:'; cb.appendChild(pl);
+  const pool=document.createElement('div'); pool.className='dpool'; cb.appendChild(pool);
+  if(!already) [...q.pairs].sort(()=>Math.random()-.5).forEach(p=>pool.appendChild(mkChip(p.l)));
+  dropZ(pool);
+  const rows=document.createElement('div'); rows.className='drows';
+  q.cats.forEach(cat=>{
+    const row=document.createElement('div'); row.className='drow';
+    const lbl=document.createElement('div'); lbl.className='drlbl'; lbl.textContent=cat; row.appendChild(lbl);
+    const tgt=document.createElement('div'); tgt.className='dtgt'; tgt.dataset.cat=cat;
+    tmap[cat]=tgt;
+    if(already){
+      q.pairs.filter(p=>p.tgt===cat).forEach(p=>{
+        const c=document.createElement('div'); c.className='dchip'; c.textContent=p.l;
+        c.style.cssText='border-color:var(--green);background:var(--green-l);color:var(--green);cursor:default;';
+        tgt.appendChild(c);
+      });
+      tgt.classList.add('tok');
+    } else { dropZ(tgt); }
+    row.appendChild(tgt); rows.appendChild(row);
+  });
+  cb.appendChild(rows);
+  const ck=document.createElement('button'); ck.className='btnck'; ck.textContent='Antwort speichern';
+  if(already) ck.style.display='none';
+  const saved2=document.createElement('div');
+  saved2.style.cssText='display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-size:13px;font-weight:700;text-align:center;animation:si .22s ease;';
+  saved2.textContent='✓ Antwort gespeichert';
+  if(already){ saved2.style.display='block'; }
+  ck.onclick=()=>{
+    const cp={}; q.pairs.forEach(p=>cp[p.l]=p.tgt); let allOk=true;
+    Object.entries(tmap).forEach(([cat,tel])=>{
+      const chips=tel.querySelectorAll('.dchip');
+      chips.forEach(c=>{ const ok=cp[c.textContent]===cat; if(!ok) allOk=false; c.style.cursor='default'; });
+    });
+    const notPlaced=pool.querySelectorAll('.dchip');
+    if(notPlaced.length) allOk=false;
+    ST.ans[k]={ok:allOk}; allOk?ST.ok++:ST.no++; ST.done++; upd();
+    saved2.style.display='block';
+    ck.style.display='none';
+    const nx2=document.createElement('button'); nx2.className='btnnx'; nx2.textContent='Weiter →'; nx2.style.display='block';
+    nx2.onclick=()=>nxt(k); saved2.after(nx2);
+    setBadge(k,null);
+    document.querySelectorAll('#qc-'+k+' .dchip').forEach(c=>{ c.setAttribute('draggable','false'); c.style.cursor='default'; });
+  };
+  cb.appendChild(ck); cb.appendChild(saved2);
+}
+
+function mkGap(cb, q, k, already){
+  const segments=[]; let txt=q.text;
+  const re=/\[L(\d+)\]/g; let last=0, m;
+  while((m=re.exec(txt))!==null){
+    if(m.index>last) segments.push({type:'text',val:txt.slice(last,m.index)});
+    segments.push({type:'gap',id:'L'+m[1]}); last=m.index+m[0].length;
+  }
+  if(last<txt.length) segments.push({type:'text',val:txt.slice(last)});
+  const filled={}; let selectedChip=null;
+  const wrap=document.createElement('div'); wrap.className='gap-wrap';
+  const gapEls={};
+  segments.forEach(seg=>{
+    if(seg.type==='text'){ wrap.appendChild(document.createTextNode(seg.val)); }
+    else {
+      const span=document.createElement('span'); span.className='gap'; span.dataset.id=seg.id;
+      gapEls[seg.id]=span;
+      if(already){ span.textContent=q.gaps[seg.id]; span.classList.add('locked','gok'); }
+      else {
+        span.textContent='______';
+        span.onclick=()=>{
+          if(!selectedChip) return;
+          if(filled[seg.id]){
+            const old=document.querySelector(`.gap-chip[data-word="${CSS.escape(filled[seg.id])}"]`);
+            if(old) old.classList.remove('used');
+          }
+          filled[seg.id]=selectedChip.dataset.word;
+          span.textContent=selectedChip.dataset.word; span.classList.add('filled');
+          selectedChip.classList.add('used'); selectedChip.classList.remove('selected'); selectedChip=null;
+          ck.disabled=Object.keys(filled).length!==Object.keys(q.gaps).length;
+        };
+      }
+      wrap.appendChild(span);
+    }
+  });
+  cb.appendChild(wrap);
+  const poolEl=document.createElement('div'); poolEl.className='gap-pool';
+  [...q.pool].sort(()=>Math.random()-.5).forEach(word=>{
+    const chip=document.createElement('button'); chip.className='gap-chip'; chip.textContent=word; chip.dataset.word=word;
+    if(already){ chip.disabled=true; chip.style.opacity='.4'; }
+    else {
+      chip.onclick=()=>{
+        if(chip.classList.contains('used')) return;
+        if(selectedChip) selectedChip.classList.remove('selected');
+        if(selectedChip===chip){ selectedChip=null; return; }
+        selectedChip=chip; chip.classList.add('selected');
+      };
+    }
+    poolEl.appendChild(chip);
+  });
+  cb.appendChild(poolEl);
+  const ck=document.createElement('button'); ck.className='btnck'; ck.textContent='Antwort speichern'; ck.disabled=true;
+  if(already) ck.style.display='none';
+  const nx=document.createElement('button'); nx.className='btnnx'; nx.textContent='Weiter →';
+  const saved3=document.createElement('div');
+  saved3.style.cssText='display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-size:13px;font-weight:700;text-align:center;animation:si .22s ease;';
+  saved3.textContent='✓ Antwort gespeichert';
+  if(already){ saved3.style.display='block'; }
+  ck.onclick=()=>{
+    let allOk=true;
+    Object.entries(q.gaps).forEach(([id,correct])=>{
+      const span=gapEls[id]; const isOk=filled[id]===correct;
+      if(!isOk) allOk=false;
+      span.classList.add('locked');
+    });
+    poolEl.querySelectorAll('.gap-chip').forEach(c=>{ c.disabled=true; c.classList.remove('selected'); });
+    ST.ans[k]={ok:allOk}; allOk?ST.ok++:ST.no++; ST.done++; upd();
+    saved3.style.display='block';
+    ck.style.display='none'; nx.style.display='block'; setBadge(k,null);
+  };
+  nx.onclick=()=>nxt(k);
+  cb.appendChild(ck); cb.appendChild(nx); cb.appendChild(saved3);
+}
+
+function mkFree(cb, q, k, already){
+  const note=document.createElement('div'); note.className='free-note';
+  note.textContent='Zusatzaufgabe: Schreibe passende Fachbegriffe in die Lücken. Es gibt keinen Wortpool – überlege selbst!';
+  cb.appendChild(note);
+  const parts=q.text.split('[?]');
+  const wrap=document.createElement('div'); wrap.className='free-gap-wrap';
+  const inputs=[];
+  parts.forEach((part,i)=>{
+    wrap.appendChild(document.createTextNode(part));
+    if(i<parts.length-1){
+      const inp=document.createElement('input'); inp.type='text'; inp.className='free-input';
+      inp.placeholder='…'; inp.setAttribute('autocomplete','off'); inp.setAttribute('autocorrect','off'); inp.setAttribute('spellcheck','false');
+      if(already){ inp.value=q.solution[i]||''; inp.disabled=true; inp.classList.add('locked'); inp.style.color='var(--green)'; }
+      else { inp.oninput=()=>{ ck.disabled=inputs.filter(i=>i.value.trim().length>0).length<q.blanks; }; }
+      inputs.push(inp); wrap.appendChild(inp);
+    }
+  });
+  cb.appendChild(wrap);
+  const ck=document.createElement('button'); ck.className='btnck'; ck.textContent='Abgeben'; ck.disabled=true;
+  if(already) ck.style.display='none';
+  const nx=document.createElement('button'); nx.className='btnnx'; nx.textContent='Weiter →';
+  const saved4=document.createElement('div');
+  saved4.style.cssText='display:none;margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--blue-l);color:var(--blue);font-size:13px;font-weight:700;text-align:center;animation:si .22s ease;';
+  saved4.textContent='✓ Antwort gespeichert';
+  if(already){ saved4.style.display='block'; }
+  ck.onclick=()=>{
+    inputs.forEach(inp=>{ inp.disabled=true; inp.classList.add('locked'); });
+    ST.ans[k]={ok:true}; ST.ok++; ST.done++; upd();
+    saved4.style.display='block';
+    ck.style.display='none'; nx.style.display='block'; setBadge(k,null);
+  };
+  nx.onclick=()=>nxt(k);
+  cb.appendChild(ck); cb.appendChild(nx); cb.appendChild(saved4);
+}
+
+function mkChip(text){
+  const c=document.createElement('div'); c.className='dchip'; c.textContent=text; c.setAttribute('draggable','true');
+  c.addEventListener('dragstart',e=>{ dragSrc=c; e.dataTransfer.effectAllowed='move'; setTimeout(()=>c.classList.add('dragging'),0); });
+  c.addEventListener('dragend',()=>{ c.classList.remove('dragging'); dragSrc=null; });
+  c.addEventListener('touchstart',e=>{ dragSrc=c; const t=e.touches[0]; ghost=document.createElement('div'); ghost.className='ghost'; ghost.textContent=text; ghost.style.left=t.clientX+'px'; ghost.style.top=t.clientY+'px'; document.body.appendChild(ghost); },{passive:true});
+  c.addEventListener('touchmove',e=>{ e.preventDefault(); const t=e.touches[0]; if(ghost){ghost.style.left=t.clientX+'px'; ghost.style.top=t.clientY+'px';} document.querySelectorAll('.dtgt,.dpool').forEach(z=>z.classList.remove('ov')); const el=document.elementFromPoint(t.clientX,t.clientY); const zone=el&&(el.classList.contains('dtgt')||el.classList.contains('dpool'))?el:el&&el.closest('.dtgt,.dpool'); if(zone) zone.classList.add('ov'); },{passive:false});
+  c.addEventListener('touchend',e=>{ if(ghost){ghost.remove();ghost=null;} document.querySelectorAll('.dtgt,.dpool').forEach(z=>z.classList.remove('ov')); const t=e.changedTouches[0]; const el=document.elementFromPoint(t.clientX,t.clientY); const zone=el&&(el.classList.contains('dtgt')||el.classList.contains('dpool'))?el:el&&el.closest('.dtgt,.dpool'); if(zone&&dragSrc) zone.appendChild(dragSrc); dragSrc=null; },{passive:true});
+  return c;
+}
+
+function dropZ(z){
+  z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ov');});
+  z.addEventListener('dragleave',()=>z.classList.remove('ov'));
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('ov');if(dragSrc) z.appendChild(dragSrc);});
+}
+
+function nxt(k){
+  const all=document.querySelectorAll('[id^="qc-"]');
+  let found=false,next=null;
+  all.forEach(c=>{ if(found&&!next&&!ST.ans[c.id.replace('qc-','')]){next=c;} if(c.id==='qc-'+k) found=true; });
+  if(next) next.scrollIntoView({behavior:'smooth',block:'start'});
+  else{ const ti=parseInt(k.split('-')[0]); if(DATA[ti].qs.every((_,qi)=>ST.ans[ti+'-'+qi])) render(ti); }
+}
+
+function setBadge(k,ok){
+  const card=document.getElementById('qc-'+k); if(!card) return;
+  let db=card.querySelector('.dbadge');
+  if(!db){ db=document.createElement('span'); db.className='dbadge'; card.querySelector('.qmeta').appendChild(db); }
+  db.className='dbadge'; db.style.cssText='background:var(--blue-l);color:var(--blue);';
+  db.textContent='✓ Gespeichert';
+}
+
+buildTabs(); render(0); upd();
+</script>
+</body>
+</html>
